@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weight Gain Calculator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f7f9;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    width:400px;
+    background:#fff;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align:center;
+    color:#006747;
+    margin-bottom:20px;
+}
+
+.input-group{
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    margin-bottom:5px;
+    font-weight:bold;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#006747;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#004d35;
+}
+
+.result{
+    margin-top:20px;
+    padding:15px;
+    background:#eef8f3;
+    border-radius:10px;
+    text-align:center;
+    display:none;
+}
+
+.result h2{
+    color:#006747;
+    margin-bottom:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Weight Gain Calculator</h1>
+
+    <div class="input-group">
+        <label>Current Weight (kg)</label>
+        <input type="number" id="currentWeight" placeholder="Enter current weight">
+    </div>
+
+    <div class="input-group">
+        <label>Target Weight (kg)</label>
+        <input type="number" id="targetWeight" placeholder="Enter target weight">
+    </div>
+
+    <div class="input-group">
+        <label>Weeks Available</label>
+        <input type="number" id="weeks" placeholder="Enter number of weeks">
+    </div>
+
+    <button onclick="calculateWeightGain()">
+        Calculate
+    </button>
+
+    <div class="result" id="result">
+        <h2>Result</h2>
+        <p id="output"></p>
+    </div>
+</div>
+
+<script>
+function calculateWeightGain(){
+
+    let current = parseFloat(document.getElementById("currentWeight").value);
+    let target = parseFloat(document.getElementById("targetWeight").value);
+    let weeks = parseFloat(document.getElementById("weeks").value);
+
+    if(isNaN(current) || isNaN(target) || isNaN(weeks) || weeks <= 0){
+        alert("Please enter valid values.");
+        return;
+    }
+
+    let gain = target - current;
+
+    if(gain <= 0){
+        alert("Target weight must be greater than current weight.");
+        return;
+    }
+
+    let weeklyGain = (gain / weeks).toFixed(2);
+
+    document.getElementById("output").innerHTML =
+        `You need to gain <strong>${gain} kg</strong><br><br>
+         Required weekly gain: <strong>${weeklyGain} kg/week</strong>`;
+
+    document.getElementById("result").style.display = "block";
+}
+</script>
+
+</body>
+</html>
